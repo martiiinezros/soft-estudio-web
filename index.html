@@ -41,21 +41,100 @@ a:hover{opacity:.7}
 .objs:has(.it2:hover) .ph2,.objs:has(.it3:hover) .ph3,.objs:has(.it4:hover) .ph4,.objs:has(.it5:hover) .ph5,.objs:has(.it6:hover) .ph6{opacity:1}
 html{scroll-behavior:smooth}
 img{max-width:100%}
+
+/* ===== Menú hamburguesa (oculto en escritorio) ===== */
+.burger,.nav-cta{display:none}
+.burger{width:48px;height:48px;margin:-8px -12px -8px 0;padding:0;border:0;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#3F1116}
+.burger span{display:block;width:24px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s}
+.hdr.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hdr.open .burger span:nth-child(2){opacity:0}
+.hdr.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ===== Móvil / tablet pequeña ===== */
+@media (max-width:900px){
+  html{-webkit-text-size-adjust:100%}
+  section[id],footer[id]{scroll-margin-top:64px}
+  body.menu-open{overflow:hidden}
+  .hdr{position:sticky;top:0;z-index:50;background:#FFFAF5;flex-wrap:nowrap !important;padding:12px 16px !important;gap:12px !important;min-height:64px;box-sizing:border-box}
+  .hdr img{height:28px !important}
+  .burger{display:flex}
+  .hdr-cta{display:none !important}
+  .nav{display:none !important;position:fixed;left:0;right:0;top:64px;bottom:0;z-index:49;background:#FFFAF5;flex-direction:column !important;flex-wrap:nowrap !important;gap:0 !important;padding:16px 16px 32px;overflow-y:auto;font-size:28px !important;border-top:1px solid #EBDDCB}
+  .hdr.open .nav{display:flex !important}
+  .nav a{display:flex;align-items:center;min-height:64px;font-family:'Gambarino','Cormorant Garamond',serif;color:#3F1116;border-bottom:1px solid #EBDDCB}
+  .nav .nav-cta{display:flex;margin-top:24px;justify-content:center;min-height:52px;border:1px solid #3F1116;border-radius:999px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;background:#3F1116;color:#FFF1E9}
+
+  /* márgenes laterales de 16px */
+  [style*="padding:120px 56px"],[style*="padding:60px 56px 80px"]{padding-left:16px !important;padding-right:16px !important}
+  [style*="padding:120px 56px 100px"]{padding:64px 16px 56px !important;gap:24px !important}
+  [style*="padding:120px 56px 40px"]{padding:64px 16px 24px !important;gap:40px !important}
+  #custom > div:first-child{padding:56px 16px !important;gap:24px !important}
+  #process,#about{padding:64px 16px !important}
+  .objs{padding:40px 16px 56px !important}
+  #top{margin:0 16px !important;height:min(70vh,520px) !important;border-radius:16px !important}
+  #top > div:last-child{padding:0 16px !important}
+  #top img{width:100% !important}
+  #top p{margin-top:20px !important;font-size:11px !important;letter-spacing:.2em !important}
+  #top div[style*="position:absolute"]{padding:12px !important;font-size:11px !important}
+
+  /* tipografía */
+  #h-intro{font-size:32px !important;line-height:1.12 !important}
+  #h-medida,#h-proceso{font-size:40px !important;line-height:1.05 !important}
+  #h-sobre{font-size:32px !important}
+  #h-contacto{font-size:40px !important}
+  h3{font-size:24px !important}
+  [style*="font-size:84px"]{font-size:40px !important;line-height:1.1 !important}
+  [style*="font-size:56px;line-height:1"]{font-size:36px !important}
+  [style*="font-size:18px"]{font-size:16px !important}
+  [style*="letter-spacing:.2em"]{font-size:11px !important}
+  .objs [style*="margin-top:18px"]{margin-top:8px !important}
+
+  /* botones a ancho completo, 48px de alto */
+  .btns{flex-direction:column;align-items:stretch;width:100%}
+  .btns a,#custom a[href="#footer"]{justify-content:center;min-height:48px}
+  #custom a[href="#footer"]{align-self:stretch !important}
+
+  /* Los objetos: lista + carrusel de fotos con scroll */
+  .objs > div{gap:32px !important}
+  .objs > div > div:first-child{flex-basis:100% !important}
+  .objs > div > div:last-child{flex:1 1 100% !important;max-width:100% !important}
+  .phs{aspect-ratio:auto !important;display:flex;overflow-x:auto;gap:12px;background:none !important;border-radius:0 !important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}
+  .objs .ph{position:relative !important;inset:auto !important;flex:0 0 78%;aspect-ratio:4 / 5;opacity:1 !important;border-radius:12px;overflow:hidden;scroll-snap-align:start}
+  .objs [style*="max-width:460px"]{margin:4px 0 16px !important}
+
+  /* A medida */
+  .medida-img{min-height:380px !important;flex-basis:100% !important}
+
+  /* Proceso */
+  #process > div:nth-of-type(2){margin-bottom:32px !important}
+  .shots{margin-top:40px !important}
+  .shots > div{flex:1 1 100% !important}
+
+  /* Footer */
+  .contact a{display:flex;align-items:center;min-height:44px}
+}
+@media (max-width:380px){
+  [style*="font-size:84px"]{font-size:36px !important}
+  #h-medida,#h-proceso,#h-contacto{font-size:34px !important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.burger span,.objs .ph{transition:none}}
 </style>
 </head>
 <body>
 <div style="max-width:1440px;margin:0 auto;background:#FFFAF5;color:#3F1116;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
 
 <!-- NAV -->
-<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:28px 56px">
-<a href="#top" style="display:block;line-height:0"><img src="assets/logo-sin-tagline-cranberry.svg" alt="soft studio" style="height:40px;width:auto;display:block"></a>
-<nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:12px 36px;font-size:15px;color:#64343C">
+<header class="hdr" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:28px 56px">
+<a href="#top" title="soft studio · Inicio" aria-label="soft studio, ir al inicio" style="display:block;line-height:0"><img src="assets/logo-sin-tagline-cranberry.svg" alt="soft studio" width="174" height="40" style="height:40px;width:auto;display:block"></a>
+<button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav id="menu" class="nav" aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:12px 36px;font-size:15px;color:#64343C">
 <a href="#objects">Los objetos</a>
 <a href="#custom">A medida</a>
 <a href="#process">El proceso</a>
 <a href="#about">Sobre soft</a>
+<a href="#footer" class="nav-cta">Contacto</a>
 </nav>
-<a href="#footer" title="Contactar con soft studio" style="display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border:1px solid #3F1116;border-radius:999px;font-size:14px" >Contacto</a>
+<a href="#footer" class="hdr-cta" title="Contactar con soft studio" style="display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border:1px solid #3F1116;border-radius:999px;font-size:14px">Contacto</a>
 </header>
 
 <main>
@@ -73,7 +152,7 @@ img{max-width:100%}
 <div style="font-size:12px;letter-spacing:.2em;color:#64343C">01 · INTRO</div>
 <h2 id="h-intro" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:60px;line-height:1.1;max-width:960px">Soft es cómo queremos que se sientan las cosas. Hecho a mano es cómo las hacemos.</h2>
 <div style="font-size:18px;line-height:1.6;max-width:560px;color:#64343C">Recuerdos bordados a mano, puntada a puntada, para guardar los momentos que más importan.</div>
-<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+<div class="btns" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
 <a href="#objects" style="display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:#3F1116;color:#FFF1E9;font-size:15px">Descubre los objetos</a>
 <a href="#footer" style="display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid #3F1116;font-size:15px">Escríbenos</a>
 </div>
@@ -113,7 +192,7 @@ img{max-width:100%}
 </div>
 </div>
 <div style="flex:1 1 480px;min-width:0;max-width:600px;display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;width:100%;aspect-ratio:4 / 5;overflow:hidden;border-radius:12px;background:#EBDDCB">
+<div class="phs" style="position:relative;width:100%;aspect-ratio:4 / 5;overflow:hidden;border-radius:12px;background:#EBDDCB">
 <div class="ph ph1" style="position:absolute;inset:0"><img src="assets/cinta-margaritas.jpg" alt="Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo" width="1200" height="1600" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;"></div>
 <div class="ph ph2" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:#EBDDCB;color:#64343C;font-size:13px;display:flex;align-items:flex-end;padding:24px;box-sizing:border-box">Foto: cinta de bautizo</div></div>
 <div class="ph ph3" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:#EBDDCB;color:#64343C;font-size:13px;display:flex;align-items:flex-end;padding:24px;box-sizing:border-box">Foto: abanico bordado</div></div>
@@ -145,7 +224,7 @@ img{max-width:100%}
 </div>
 <a href="#footer" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:#FFF1E9;color:#3F1116;font-size:15px">Cuéntanos qué imaginas</a>
 </div>
-<div style="flex:1 1 480px;min-width:0;min-height:640px;position:relative">
+<div class="medida-img" style="flex:1 1 480px;min-width:0;min-height:640px;position:relative">
 <img src="assets/sudadera.jpg" alt="Sudadera personalizada con la inicial M y el nombre Martina bordados a mano" width="1086" height="1448" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 62%;display:block">
 </div>
 </section>
@@ -174,7 +253,7 @@ img{max-width:100%}
 <div style="font-size:16px;line-height:1.6;color:#64343C">Cada letra y cada flor se borda a mano, con calma y mucho cuidado.</div>
 </div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:72px">
+<div class="shots" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:72px">
 <div style="flex:1 1 280px;min-width:0;aspect-ratio:4 / 3;background:#EBDDCB;color:#64343C;font-size:13px;display:flex;align-items:flex-end;padding:20px;box-sizing:border-box;border-radius:12px">Foto: boceto e hilos</div>
 <div style="flex:1 1 280px;min-width:0;aspect-ratio:4 / 3;background:#EBDDCB;color:#64343C;font-size:13px;display:flex;align-items:flex-end;padding:20px;box-sizing:border-box;border-radius:12px">Foto: manos bordando en el bastidor</div>
 <div style="flex:1 1 280px;min-width:0;aspect-ratio:4 / 3;border-radius:12px;overflow:hidden;background:#EBDDCB"><img src="assets/adorno-navidad.jpg" alt="Adorno de Navidad terminado: aro de madera con corona de hojas y la letra C bordadas a mano" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block"></div>
@@ -212,7 +291,7 @@ img{max-width:100%}
 <div style="font-size:18px;line-height:1.6;color:#64343C">Escríbenos y cuéntanos qué tienes en mente.&nbsp;</div>
 
 </div>
-<div style="display:flex;flex-direction:column;gap:10px;font-size:16px;color:#64343C"><a href="#footer">[hola@softstudio.com]</a><a href="#footer">Instagram [@softstudio]</a></div>
+<div class="contact" style="display:flex;flex-direction:column;gap:10px;font-size:16px;color:#64343C"><a href="#footer">[hola@softstudio.com]</a><a href="#footer">Instagram [@softstudio]</a></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <img src="assets/logo-con-tagline-cranberry.svg" alt="soft studio · Objects made with feeling" width="626" height="184" loading="lazy" style="width:100%;height:auto;display:block">
@@ -224,5 +303,16 @@ img{max-width:100%}
 
 </div>
 
+<script>
+(function(){
+  var h=document.querySelector('.hdr'),b=document.querySelector('.burger'),n=document.getElementById('menu');
+  if(!h||!b||!n)return;
+  function set(o){h.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');}
+  b.addEventListener('click',function(){set(!h.classList.contains('open'));});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus();}});
+  window.matchMedia('(min-width:901px)').addEventListener('change',function(e){if(e.matches)set(false);});
+})();
+</script>
 </body>
 </html>
