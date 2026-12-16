@@ -39,9 +39,7 @@ body{margin:0;background:#FFFAF5;font-family:'Plus Jakarta Sans',system-ui,sans-
 a{color:inherit;text-decoration:none}
 a:hover{opacity:.7}
 .objs .ph{opacity:0;transition:opacity .3s}
-.objs .ph1{opacity:1}
-.objs:has(.it2:hover) .ph1,.objs:has(.it3:hover) .ph1,.objs:has(.it4:hover) .ph1,.objs:has(.it5:hover) .ph1{opacity:0}
-.objs:has(.it2:hover) .ph2,.objs:has(.it3:hover) .ph3,.objs:has(.it4:hover) .ph4,.objs:has(.it5:hover) .ph5{opacity:1}
+.objs .ph.on{opacity:1}
 html{scroll-behavior:smooth}
 img{max-width:100%}
 
@@ -68,11 +66,30 @@ img{max-width:100%}
 
 
 /* ===== Lista de objetos: detalle por elemento ===== */
-.it .det{display:none}
-.it1 .det{display:flex;flex-direction:column;gap:14px;max-width:460px;margin:8px 0 20px}
+.it .det{display:none;min-height:140px}
+.it.open .det{display:flex;flex-direction:column;gap:14px;max-width:460px;margin:8px 0 20px}
+.it-t{color:#9D7960}
+.it.open .it-t{color:#3F1116}
 .det-t{font-size:16px;line-height:1.6;color:#64343C}
 .det-l{font-size:14px;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
 .it-photo{display:none}
+
+
+/* ===== Carrusel magnético ===== */
+.mc{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;height:440px}
+.mc-bar{flex:none;width:100px;height:340px;padding:0;border:0;background:#EBDDCB;overflow:hidden;cursor:pointer;position:relative;z-index:2;border-radius:2px}
+.mc-bar img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+.mc.is-open .mc-bar{transition:width .3s ease-in-out,height .3s ease-in-out,filter .3s ease-in-out,opacity .3s ease-in-out}
+.mc.is-open .mc-bar:not(.open){filter:blur(2px);opacity:.6}
+.mc.is-open .mc-bar.open{z-index:3}
+@media (max-width:900px){
+  .gal{padding:56px 16px 64px !important}
+  #h-galeria{font-size:36px !important}
+  .gal-hint{display:none}
+  .gal > div:first-child{margin-bottom:24px !important}
+  .mc{justify-content:flex-start;height:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}
+  .mc-bar{width:72% !important;height:auto !important;aspect-ratio:4 / 5;scroll-snap-align:start;border-radius:12px;cursor:default}
+}
 
 /* ===== Menú hamburguesa (oculto en escritorio) ===== */
 .burger,.nav-cta{display:none}
@@ -203,16 +220,14 @@ img{max-width:100%}
 <!-- LOS OBJETOS -->
 <style>
 .objs .ph{opacity:0;transition:opacity .3s}
-.objs .ph1{opacity:1}
-.objs:has(.it2:hover) .ph1,.objs:has(.it3:hover) .ph1,.objs:has(.it4:hover) .ph1,.objs:has(.it5:hover) .ph1,.objs:has(.it6:hover) .ph1{opacity:0}
-.objs:has(.it2:hover) .ph2,.objs:has(.it3:hover) .ph3,.objs:has(.it4:hover) .ph4,.objs:has(.it5:hover) .ph5,.objs:has(.it6:hover) .ph6{opacity:1}
+.objs .ph.on{opacity:1}
 </style>
 <section aria-labelledby="h-objetos" id="objects" class="objs" style="padding:60px 56px 80px;background:#FFF1E9">
 <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
 <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:4px">
 <h2 id="h-objetos" class="sr">Objetos bordados a mano: ramos de novia, bautizos, abanicos, Navidad y piezas a medida</h2>
 <div class="it it1 open" style="display:flex;flex-direction:column">
-<a class="it-t" href="#footer" title="Cintas bordadas para ramos de novia" style="display:flex;align-items:flex-start;gap:12px;color:#3F1116;opacity:1"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Ramos de novia</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">01</span></a>
+<a class="it-t" href="#footer" title="Cintas bordadas para ramos de novia" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Ramos de novia</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">01</span></a>
 <div class="det">
 <div class="det-t">Cintas con nombres, fechas y pequeñas palabras bordadas a mano para abrazar las flores que llevarás en las manos.</div>
 <a class="det-l" href="#footer" title="Pídenos una cinta bordada para tu ramo de novia">Pídenos la tuya →</a>
@@ -220,7 +235,7 @@ img{max-width:100%}
 </div>
 </div>
 <div class="it it2" style="display:flex;flex-direction:column">
-<a class="it-t" href="#footer" title="Cintas bordadas para bautizos" style="display:flex;align-items:flex-start;gap:12px;color:#9D7960;opacity:1"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Bautizos</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">02</span></a>
+<a class="it-t" href="#footer" title="Cintas bordadas para bautizos" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Bautizos</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">02</span></a>
 <div class="det">
 <div class="det-t">Cintas de lino con el nombre y la fecha del bautizo, bordadas a mano para recordar un día especial.</div>
 <a class="det-l" href="#footer" title="Pídenos una cinta de bautizo">Pídenos la tuya →</a>
@@ -228,7 +243,7 @@ img{max-width:100%}
 </div>
 </div>
 <div class="it it3" style="display:flex;flex-direction:column">
-<a class="it-t" href="#footer" title="Abanicos bordados personalizados" style="display:flex;align-items:flex-start;gap:12px;color:#9D7960;opacity:1"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Abanicos</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">03</span></a>
+<a class="it-t" href="#footer" title="Abanicos bordados personalizados" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Abanicos</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">03</span></a>
 <div class="det">
 <div class="det-t">Abanicos personalizados con un nombre, una frase o un pequeño dibujo bordado a mano.</div>
 <a class="det-l" href="#footer" title="Pídenos tu abanico">Pídenos el tuyo →</a>
@@ -236,7 +251,7 @@ img{max-width:100%}
 </div>
 </div>
 <div class="it it4" style="display:flex;flex-direction:column">
-<a class="it-t" href="#footer" title="Adornos de Navidad bordados a mano" style="display:flex;align-items:flex-start;gap:12px;color:#9D7960;opacity:1"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Navidad</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">04</span></a>
+<a class="it-t" href="#footer" title="Adornos de Navidad bordados a mano" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Navidad</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">04</span></a>
 <div class="det">
 <div class="det-t">Adornos de Navidad bordados a mano con una letra, un nombre o una pequeña corona de hojas.</div>
 <a class="det-l" href="#footer" title="Pídenos tu adorno">Pídenos el tuyo →</a>
@@ -244,7 +259,7 @@ img{max-width:100%}
 </div>
 </div>
 <div class="it it5" style="display:flex;flex-direction:column">
-<a class="it-t" href="#footer" title="Bordados a medida" style="display:flex;align-items:flex-start;gap:12px;color:#9D7960;opacity:1"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">A medida</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">05</span></a>
+<a class="it-t" href="#footer" title="Bordados a medida" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">A medida</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">05</span></a>
 <div class="det">
 <div class="det-t">Desde una cinta o un adorno hasta una prenda: cuéntanos tu idea y la bordamos a mano, en lino o algodón y con los hilos que elijas.</div>
 <a class="det-l" href="#footer" title="Cuéntanos tu idea">Cuéntanos tu idea →</a>
@@ -254,13 +269,31 @@ img{max-width:100%}
 </div>
 <div style="flex:1 1 480px;min-width:0;max-width:600px;display:flex;flex-direction:column;gap:12px">
 <div class="phs" style="position:relative;width:100%;aspect-ratio:4 / 5;overflow:hidden;border-radius:12px;background:#EBDDCB">
-<div class="ph ph1" style="position:absolute;inset:0"><img src="assets/cinta-margaritas.jpg" alt="Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo" width="1200" height="1600" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;"></div>
+<div class="ph ph1 on" style="position:absolute;inset:0"><img src="assets/cinta-margaritas.jpg" alt="Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo" width="1200" height="1600" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;"></div>
 <div class="ph ph2" style="position:absolute;inset:0"><img src="assets/cinta-bautizo.jpg" alt="Cinta de lino bordada a mano con el nombre Lucía y pequeñas flores, junto a una vela de bautizo" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;"></div>
 <div class="ph ph3" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:#EBDDCB;color:#64343C;font-size:13px;display:flex;align-items:flex-end;padding:24px;box-sizing:border-box">Foto: abanico bordado</div></div>
 <div class="ph ph4" style="position:absolute;inset:0"><img src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C, corona de hojas y flores y lazo de terciopelo verde" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;"></div>
 <div class="ph ph5" style="position:absolute;inset:0"><img src="assets/sudadera.jpg" alt="Detalle del nombre Martina bordado a mano sobre una sudadera" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block;"></div>
 </div>
 </div>
+</div>
+</section>
+
+
+<!-- GALERÍA -->
+<section aria-labelledby="h-galeria" id="gallery" class="gal" style="padding:100px 56px 110px;background:#FFFAF5">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:48px">
+<h2 id="h-galeria" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:64px;line-height:1.05">Puntada a puntada</h2>
+<p class="gal-hint" style="margin:0;font-size:16px;line-height:1.6;color:#64343C;max-width:380px">Algunas de las piezas que hemos bordado. Pulsa una para verla en grande.</p>
+</div>
+<div class="mc" id="mc">
+<button type="button" class="mc-bar" aria-label="Ver en grande: Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo"><img src="assets/cinta-margaritas.jpg" alt="Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Cinta de bautizo bordada a mano con el nombre Lucía y pequeñas flores"><img src="assets/cinta-bautizo.jpg" alt="Cinta de bautizo bordada a mano con el nombre Lucía y pequeñas flores" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Sudadera con la inicial M y el nombre Martina bordados a mano"><img src="assets/sudadera.jpg" alt="Sudadera con la inicial M y el nombre Martina bordados a mano" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Adorno de Navidad bordado a mano con la letra C y una corona de hojas"><img src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C y una corona de hojas" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar"><img src="assets/proceso-fecha.jpg" alt="Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Diseño y medidas trazados sobre lino con el nombre Teresa listo para bordar"><img src="assets/proceso-nombre.jpg" alt="Diseño y medidas trazados sobre lino con el nombre Teresa listo para bordar" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Adorno de Navidad bordado con la letra C colgado de un árbol de Navidad"><img src="assets/navidad-arbol.jpg" alt="Adorno de Navidad bordado con la letra C colgado de un árbol de Navidad" width="1000" height="1333" loading="lazy" draggable="false"></button>
 </div>
 </section>
 
@@ -405,11 +438,45 @@ img{max-width:100%}
 (function(){
   var mq=window.matchMedia('(max-width:900px)');
   var items=[].slice.call(document.querySelectorAll('.it'));
+  var phs=[].slice.call(document.querySelectorAll('.objs .ph'));
   function sync(){items.forEach(function(it){var t=it.querySelector('.it-t');if(mq.matches){t.setAttribute('role','button');t.setAttribute('aria-expanded',it.classList.contains('open'));}else{t.removeAttribute('role');t.removeAttribute('aria-expanded');}});}
-  items.forEach(function(it){var t=it.querySelector('.it-t');
+  function activate(i){items.forEach(function(x,k){x.classList.toggle('open',k===i);});phs.forEach(function(p,k){p.classList.toggle('on',k===i);});sync();}
+  items.forEach(function(it,i){var t=it.querySelector('.it-t');
+    it.addEventListener('mouseenter',function(){if(!mq.matches)activate(i);});
+    it.addEventListener('focusin',function(){if(!mq.matches)activate(i);});
     t.addEventListener('click',function(e){if(!mq.matches)return;e.preventDefault();var o=it.classList.contains('open');items.forEach(function(x){x.classList.remove('open')});if(!o)it.classList.add('open');sync();});
     t.addEventListener('keydown',function(e){if(mq.matches&&e.key===' '){e.preventDefault();t.click();}});});
-  mq.addEventListener('change',sync);sync();
+  mq.addEventListener('change',function(){activate(0);});sync();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('mc');if(!box)return;
+  var bars=[].slice.call(box.querySelectorAll('.mc-bar'));
+  var mq=window.matchMedia('(min-width:901px)');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var CW=100,HW=200,CH=340,HH=400,OPEN=520,GAP=16,INF=200;
+  var n=bars.length,tgt=bars.map(function(){return 0}),cur=bars.map(function(){return 0}),raf=0,open=-1;
+  function paint(){bars.forEach(function(b,i){
+    if(!mq.matches){b.style.width='';b.style.height='';return;}
+    var w,h;
+    if(open>=0){w=i===open?OPEN:CW;h=i===open?OPEN:CH;}
+    else{var f=cur[i];w=CW+(HW-CW)*f;h=CH+(HH-CH)*f;}
+    b.style.width=w+'px';b.style.height=h+'px';});}
+  function loop(){var moving=false;for(var i=0;i<n;i++){var d=tgt[i]-cur[i];if(Math.abs(d)>.001){cur[i]+=d*.2;moving=true;}else cur[i]=tgt[i];}paint();raf=moving?requestAnimationFrame(loop):0;}
+  function start(){if(reduce){cur=tgt.slice();paint();return;}if(!raf)raf=requestAnimationFrame(loop);}
+  function aim(x){var r=box.getBoundingClientRect(),cx=x-r.left,total=n*CW+(n-1)*GAP,sx=(r.width-total)/2;
+    tgt=bars.map(function(_,i){var c=sx+i*(CW+GAP)+CW/2,f=Math.max(0,1-Math.abs(cx-c)/INF);return f*f*(3-2*f);});start();}
+  function reset(){tgt=bars.map(function(){return 0});cur=bars.map(function(){return 0});paint();}
+  function setOpen(i){open=i;box.classList.toggle('is-open',i>=0);bars.forEach(function(b,k){b.classList.toggle('open',k===i);b.setAttribute('aria-pressed',k===i);});if(i>=0){tgt=tgt.map(function(){return 0});cur=cur.map(function(){return 0});}paint();}
+  box.addEventListener('mousemove',function(e){if(mq.matches&&open<0)aim(e.clientX);});
+  box.addEventListener('mouseleave',function(){if(open<0){tgt=bars.map(function(){return 0});start();}});
+  bars.forEach(function(b,i){b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(e){if(!mq.matches)return;e.stopPropagation();setOpen(open===i?-1:i);});});
+  document.addEventListener('click',function(e){if(open>=0&&!e.target.closest('.mc-bar'))setOpen(-1);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open>=0)setOpen(-1);});
+  mq.addEventListener('change',function(){setOpen(-1);reset();});
+  paint();
 })();
 </script>
 </body>
