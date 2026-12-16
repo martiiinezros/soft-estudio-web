@@ -76,16 +76,19 @@ img{max-width:100%}
 
 
 /* ===== Carrusel magnético ===== */
-.mc{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;height:440px}
+.mc{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;height:560px;width:100%}
 .mc-bar{flex:none;width:100px;height:340px;padding:0;border:0;background:#EBDDCB;overflow:hidden;cursor:pointer;position:relative;z-index:2;border-radius:2px}
 .mc-bar img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
 .mc.is-open .mc-bar{transition:width .3s ease-in-out,height .3s ease-in-out,filter .3s ease-in-out,opacity .3s ease-in-out}
 .mc.is-open .mc-bar:not(.open){filter:blur(2px);opacity:.6}
 .mc.is-open .mc-bar.open{z-index:3}
 @media (max-width:900px){
-  .gal{padding:56px 16px 64px !important}
+  .gal{padding:56px 0 64px !important}
+  .gal-head{padding:0 16px !important}
+  .mc{padding-left:16px;padding-right:16px;margin-right:0 !important}
   #h-galeria{font-size:36px !important}
   .gal-hint{display:none}
+  .mc-bar[data-dup]{display:none}
   .gal > div:first-child{margin-bottom:24px !important}
   .mc{justify-content:flex-start;height:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}
   .mc-bar{width:72% !important;height:auto !important;aspect-ratio:4 / 5;scroll-snap-align:start;border-radius:12px;cursor:default}
@@ -281,8 +284,8 @@ img{max-width:100%}
 
 
 <!-- GALERÍA -->
-<section aria-labelledby="h-galeria" id="gallery" class="gal" style="padding:100px 56px 110px;background:#FFFAF5">
-<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:48px">
+<section aria-labelledby="h-galeria" id="gallery" class="gal" style="padding:100px 0 110px;background:#FFFAF5;overflow:hidden">
+<div class="gal-head" style="padding:0 56px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:48px">
 <h2 id="h-galeria" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:64px;line-height:1.05">Puntada a puntada</h2>
 <p class="gal-hint" style="margin:0;font-size:16px;line-height:1.6;color:#64343C;max-width:380px">Algunas de las piezas que hemos bordado. Pulsa una para verla en grande.</p>
 </div>
@@ -294,6 +297,13 @@ img{max-width:100%}
 <button type="button" class="mc-bar" aria-label="Ver en grande: Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar"><img src="assets/proceso-fecha.jpg" alt="Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar" width="1000" height="1333" loading="lazy" draggable="false"></button>
 <button type="button" class="mc-bar" aria-label="Ver en grande: Diseño y medidas trazados sobre lino con el nombre Teresa listo para bordar"><img src="assets/proceso-nombre.jpg" alt="Diseño y medidas trazados sobre lino con el nombre Teresa listo para bordar" width="1000" height="1333" loading="lazy" draggable="false"></button>
 <button type="button" class="mc-bar" aria-label="Ver en grande: Adorno de Navidad bordado con la letra C colgado de un árbol de Navidad"><img src="assets/navidad-arbol.jpg" alt="Adorno de Navidad bordado con la letra C colgado de un árbol de Navidad" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/cinta-margaritas.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/cinta-bautizo.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/sudadera.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/adorno-navidad.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/proceso-fecha.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/proceso-nombre.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/navidad-arbol.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
 </div>
 </section>
 
@@ -455,7 +465,7 @@ img{max-width:100%}
   var bars=[].slice.call(box.querySelectorAll('.mc-bar'));
   var mq=window.matchMedia('(min-width:901px)');
   var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var CW=100,HW=200,CH=340,HH=400,OPEN=520,GAP=16,INF=200;
+  var CW=100,HW=200,CH=340,HH=400,OPEN=520,GAP=16,INF=260;
   var n=bars.length,tgt=bars.map(function(){return 0}),cur=bars.map(function(){return 0}),raf=0,open=-1;
   function paint(){bars.forEach(function(b,i){
     if(!mq.matches){b.style.width='';b.style.height='';return;}
