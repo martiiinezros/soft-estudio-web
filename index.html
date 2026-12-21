@@ -75,6 +75,17 @@ img{max-width:100%}
 .it-photo{display:none}
 
 
+
+/* ===== Texto en movimiento ===== */
+.mq{overflow:hidden;background:#FFFAF5;padding:56px 0 64px;border-top:1px solid #D9C6B2}
+.mq-track{display:flex;width:max-content;color:#3F1116;text-decoration:none;animation:mq 32s linear infinite;will-change:transform}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-it{display:flex;align-items:center;white-space:nowrap;font-family:'Gambarino','Cormorant Garamond',serif;font-size:96px;line-height:1.1;letter-spacing:-.03em}
+.mq-sl{display:inline-block;margin:0 .45em;font-weight:300;opacity:.55}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:900px){.mq{padding:36px 0 40px}.mq-it{font-size:48px}.mq-track{animation-duration:22s}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
+
 /* ===== Carrusel magnético ===== */
 .mc{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;height:560px;width:100%}
 .mc-bar{flex:none;width:100px;height:340px;padding:0;border:0;background:#EBDDCB;overflow:hidden;cursor:pointer;position:relative;z-index:2;border-radius:2px}
@@ -220,6 +231,32 @@ img{max-width:100%}
 </div>
 </section>
 
+<!-- GALERÍA -->
+<section aria-labelledby="h-galeria" id="gallery" class="gal" style="padding:100px 0 110px;background:#FFFAF5;overflow:hidden">
+<div class="gal-head" style="padding:0 56px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:48px">
+<h2 id="h-galeria" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:64px;line-height:1.05">Puntada a puntada</h2>
+<p class="gal-hint" style="margin:0;font-size:16px;line-height:1.6;color:#64343C;max-width:380px">Algunas de las piezas que hemos bordado. Pulsa una para verla en grande.</p>
+</div>
+<div class="mc" id="mc">
+<button type="button" class="mc-bar" aria-label="Ver en grande: Vela de bautizo con lazo de lino bordado a mano con flores, el nombre Teresa y la fecha"><img src="assets/bautizo-vela.jpg" alt="Vela de bautizo con lazo de lino bordado a mano con flores, el nombre Teresa y la fecha" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Sudadera con la inicial M y el nombre Martina bordados a mano"><img src="assets/sudadera.jpg" alt="Sudadera con la inicial M y el nombre Martina bordados a mano" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Cinta de lino bordada a mano con la fecha 20.12.2026 en hilo rosa y una margarita"><img src="assets/bautizo-fecha.jpg" alt="Cinta de lino bordada a mano con la fecha 20.12.2026 en hilo rosa y una margarita" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Adorno de Navidad bordado a mano con la letra C y una corona de hojas"><img src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C y una corona de hojas" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Dos cintas de lino bordadas a mano con el nombre Teresa y la fecha, junto a una vela"><img src="assets/bautizo-cintas.jpg" alt="Dos cintas de lino bordadas a mano con el nombre Teresa y la fecha, junto a una vela" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar"><img src="assets/proceso-fecha.jpg" alt="Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Adorno de Navidad bordado con la letra C colgado de un árbol de Navidad"><img src="assets/navidad-arbol.jpg" alt="Adorno de Navidad bordado con la letra C colgado de un árbol de Navidad" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" aria-label="Ver en grande: Cinta de bautizo bordada a mano con el nombre Lucía y pequeñas flores"><img src="assets/cinta-bautizo.jpg" alt="Cinta de bautizo bordada a mano con el nombre Lucía y pequeñas flores" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/bautizo-vela.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/sudadera.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/bautizo-fecha.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/adorno-navidad.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/bautizo-cintas.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/proceso-fecha.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/navidad-arbol.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
+<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/cinta-bautizo.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
+</div>
+</section>
+
 <!-- LOS OBJETOS -->
 <style>
 .objs .ph{opacity:0;transition:opacity .3s}
@@ -282,36 +319,6 @@ img{max-width:100%}
 </div>
 </section>
 
-
-<!-- GALERÍA -->
-<section aria-labelledby="h-galeria" id="gallery" class="gal" style="padding:100px 0 110px;background:#FFFAF5;overflow:hidden">
-<div class="gal-head" style="padding:0 56px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:48px">
-<h2 id="h-galeria" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:64px;line-height:1.05">Puntada a puntada</h2>
-<p class="gal-hint" style="margin:0;font-size:16px;line-height:1.6;color:#64343C;max-width:380px">Algunas de las piezas que hemos bordado. Pulsa una para verla en grande.</p>
-</div>
-<div class="mc" id="mc">
-<button type="button" class="mc-bar" aria-label="Ver en grande: Vela de bautizo con lazo de lino bordado a mano con flores, el nombre Teresa y la fecha"><img src="assets/bautizo-vela.jpg" alt="Vela de bautizo con lazo de lino bordado a mano con flores, el nombre Teresa y la fecha" width="1086" height="1448" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Cinta de lino bordada a mano con la fecha 20.12.2026 en hilo rosa y una margarita"><img src="assets/bautizo-fecha.jpg" alt="Cinta de lino bordada a mano con la fecha 20.12.2026 en hilo rosa y una margarita" width="1086" height="1448" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Dos cintas de lino bordadas a mano con el nombre Teresa y la fecha, junto a una vela"><img src="assets/bautizo-cintas.jpg" alt="Dos cintas de lino bordadas a mano con el nombre Teresa y la fecha, junto a una vela" width="1086" height="1448" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo"><img src="assets/cinta-margaritas.jpg" alt="Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Cinta de bautizo bordada a mano con el nombre Lucía y pequeñas flores"><img src="assets/cinta-bautizo.jpg" alt="Cinta de bautizo bordada a mano con el nombre Lucía y pequeñas flores" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Sudadera con la inicial M y el nombre Martina bordados a mano"><img src="assets/sudadera.jpg" alt="Sudadera con la inicial M y el nombre Martina bordados a mano" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Adorno de Navidad bordado a mano con la letra C y una corona de hojas"><img src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C y una corona de hojas" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar"><img src="assets/proceso-fecha.jpg" alt="Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Diseño y medidas trazados sobre lino con el nombre Teresa listo para bordar"><img src="assets/proceso-nombre.jpg" alt="Diseño y medidas trazados sobre lino con el nombre Teresa listo para bordar" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" aria-label="Ver en grande: Adorno de Navidad bordado con la letra C colgado de un árbol de Navidad"><img src="assets/navidad-arbol.jpg" alt="Adorno de Navidad bordado con la letra C colgado de un árbol de Navidad" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/bautizo-vela.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/bautizo-fecha.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/bautizo-cintas.jpg" alt="" width="1086" height="1448" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/cinta-margaritas.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/cinta-bautizo.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/sudadera.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/adorno-navidad.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/proceso-fecha.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/proceso-nombre.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
-<button type="button" class="mc-bar" data-dup="1" aria-hidden="true" tabindex="-1"><img src="assets/navidad-arbol.jpg" alt="" width="1000" height="1333" loading="lazy" draggable="false"></button>
-</div>
-</section>
 
 <!-- A MEDIDA -->
 <section aria-labelledby="h-medida" id="custom" style="display:flex;flex-wrap:wrap;background:#3F1116;color:#FFF1E9">
@@ -416,6 +423,13 @@ img{max-width:100%}
 </details>
 <p style="margin:40px 0 0;font-size:16px;line-height:1.6;color:#64343C">¿No encuentras lo que buscas? Escríbenos a <a href="mailto:contacto.soft.estudio@gmail.com" style="text-decoration:underline;text-underline-offset:4px">contacto.soft.estudio@gmail.com</a> o por <a href="https://www.instagram.com/soft.estudio_/" target="_blank" rel="noopener me" style="text-decoration:underline;text-underline-offset:4px">Instagram</a>.</p>
 </div>
+</section>
+
+<!-- CTA ANIMADO -->
+<section aria-label="Haz tu pedido" class="mq">
+<a class="mq-track" href="https://www.instagram.com/soft.estudio_/" target="_blank" rel="noopener" aria-label="Haz tu pedido en @soft.estudio_ en Instagram">
+<span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span>
+</a>
 </section>
 
 </main>
