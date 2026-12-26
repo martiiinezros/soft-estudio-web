@@ -172,6 +172,10 @@ img{max-width:100%}
   .it-photo{display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 55%;border-radius:12px;margin-top:8px}
   /* Móvil: foto de objetos más baja y proceso en carrusel */
   .it-photo{height:auto !important;aspect-ratio:16 / 11 !important;object-position:50% 50% !important}
+  .it1 .it-photo{aspect-ratio:16 / 11 !important;object-position:50% 46% !important}
+  .it2 .it-photo{aspect-ratio:1 / 1 !important;object-position:50% 88% !important}
+  .it4 .it-photo{aspect-ratio:1 / 1 !important;object-position:50% 56% !important}
+  .it5 .it-photo{aspect-ratio:4 / 3 !important;object-position:50% 82% !important}
   #process .steps{flex-wrap:nowrap !important;gap:12px !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px 8px}
   #process .step{flex:0 0 78% !important;scroll-snap-align:start;border-top:0 !important;padding:0 !important;background:#FFF1E9;border-radius:14px;overflow:hidden;gap:10px !important;padding-bottom:20px !important}
   #process .step > :not(.step-ph){margin:0 18px}
@@ -180,6 +184,7 @@ img{max-width:100%}
 
   /* A medida */
   #custom{padding:16px 0 0}
+  .medida-img img{object-position:50% 100% !important}
   .medida-img{order:-1;min-height:0 !important;flex:0 0 auto !important;width:calc(100% - 32px) !important;margin:0 16px;aspect-ratio:4 / 5;border-radius:999px 999px 18px 18px;overflow:hidden}
   #custom > div:first-child{padding:40px 16px 56px !important}
 
@@ -285,15 +290,13 @@ img{max-width:100%}
 <a class="it-t" href="#footer" title="Cintas bordadas para ramos de novia" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Ramos de novia</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">01</span></a>
 <div class="det">
 <div class="det-t">Cintas con nombres, fechas y pequeñas palabras bordadas a mano para abrazar las flores que llevarás en las manos.</div>
-<a class="det-l" href="#footer" title="Pídenos una cinta bordada para tu ramo de novia">Pídenos la tuya →</a>
-<img class="it-photo" src="assets/cinta-margaritas.jpg" alt="Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo" width="1086" height="1448" loading="lazy">
+<img class="it-photo" src="assets/bautizo-fecha.jpg" alt="Cinta de lino bordada a mano con la fecha 20.12.2026 en hilo rosa y una margarita" width="1086" height="1448" loading="lazy">
 </div>
 </div>
 <div class="it it2" style="display:flex;flex-direction:column">
 <a class="it-t" href="#footer" title="Cintas bordadas para bautizos" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Bautizos</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">02</span></a>
 <div class="det">
 <div class="det-t">Cintas de lino con el nombre y la fecha del bautizo, bordadas a mano para recordar un día especial.</div>
-<a class="det-l" href="#footer" title="Pídenos una cinta de bautizo">Pídenos la tuya →</a>
 <img class="it-photo" src="assets/bautizo-vela.jpg" alt="Vela de bautizo con lazo de lino bordado a mano con flores, el nombre Teresa y la fecha" width="1086" height="1448" loading="lazy">
 </div>
 </div>
@@ -301,7 +304,6 @@ img{max-width:100%}
 <a class="it-t" href="#footer" title="Abanicos bordados personalizados" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Abanicos</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">03</span></a>
 <div class="det">
 <div class="det-t">Abanicos personalizados con un nombre, una frase o un pequeño dibujo bordado a mano.</div>
-<a class="det-l" href="#footer" title="Pídenos tu abanico">Pídenos el tuyo →</a>
 
 </div>
 </div>
@@ -309,7 +311,6 @@ img{max-width:100%}
 <a class="it-t" href="#footer" title="Adornos de Navidad bordados a mano" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">Navidad</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">04</span></a>
 <div class="det">
 <div class="det-t">Adornos de Navidad bordados a mano con una letra, un nombre o una pequeña corona de hojas.</div>
-<a class="det-l" href="#footer" title="Pídenos tu adorno">Pídenos el tuyo →</a>
 <img class="it-photo" src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C y una corona de hojas" width="1086" height="1448" loading="lazy">
 </div>
 </div>
@@ -317,18 +318,17 @@ img{max-width:100%}
 <a class="it-t" href="#footer" title="Bordados a medida" style="display:flex;align-items:flex-start;gap:12px"><span style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1.08">A medida</span><span style="font-size:14px;margin-top:18px;letter-spacing:.05em">05</span></a>
 <div class="det">
 <div class="det-t">Desde una cinta o un adorno hasta una prenda: cuéntanos tu idea y la bordamos a mano, en lino o algodón y con los hilos que elijas.</div>
-<a class="det-l" href="#footer" title="Cuéntanos tu idea">Cuéntanos tu idea →</a>
 <img class="it-photo" src="assets/sudadera.jpg" alt="Detalle del nombre Martina bordado a mano sobre una sudadera" width="1086" height="1448" loading="lazy">
 </div>
 </div>
 </div>
 <div style="flex:1 1 480px;min-width:0;max-width:600px;display:flex;flex-direction:column;gap:12px">
 <div class="phs" style="position:relative;width:100%;aspect-ratio:4 / 5;overflow:hidden;border-radius:12px;background:#EBDDCB">
-<div class="ph ph1 on" style="position:absolute;inset:0"><img src="assets/cinta-margaritas.jpg" alt="Cinta de lino bordada a mano con margaritas y una fecha, anudada en lazo" width="1200" height="1600" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;"></div>
-<div class="ph ph2" style="position:absolute;inset:0"><img src="assets/bautizo-vela.jpg" alt="Vela de bautizo con lazo de lino bordado a mano con flores, el nombre Teresa y la fecha" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;"></div>
+<div class="ph ph1 on" style="position:absolute;inset:0"><img src="assets/bautizo-fecha.jpg" alt="Cinta de lino bordada a mano con la fecha 20.12.2026 en hilo rosa y una margarita" width="1200" height="1600" style="width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;transform:scale(1.3);transform-origin:62% 56%;"></div>
+<div class="ph ph2" style="position:absolute;inset:0"><img src="assets/bautizo-vela.jpg" alt="Vela de bautizo con lazo de lino bordado a mano con flores, el nombre Teresa y la fecha" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block;transform:scale(1.25);transform-origin:50% 72%"></div>
 <div class="ph ph3" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:#EBDDCB;color:#64343C;font-size:13px;display:flex;align-items:flex-end;padding:24px;box-sizing:border-box">Foto: abanico bordado</div></div>
-<div class="ph ph4" style="position:absolute;inset:0"><img src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C, corona de hojas y flores y lazo de terciopelo verde" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;"></div>
-<div class="ph ph5" style="position:absolute;inset:0"><img src="assets/sudadera.jpg" alt="Detalle del nombre Martina bordado a mano sobre una sudadera" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block;"></div>
+<div class="ph ph4" style="position:absolute;inset:0"><img src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C, corona de hojas y flores y lazo de terciopelo verde" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:block;"></div>
+<div class="ph ph5" style="position:absolute;inset:0"><img src="assets/sudadera.jpg" alt="Detalle del nombre Martina bordado a mano sobre una sudadera" width="1086" height="1448" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;"></div>
 </div>
 </div>
 </div>
@@ -348,7 +348,7 @@ img{max-width:100%}
 </div>
 </div>
 <div class="medida-img" style="flex:1 1 480px;min-width:0;min-height:640px;position:relative">
-<img src="assets/sudadera.jpg" alt="Sudadera personalizada con la inicial M y el nombre Martina bordados a mano" width="1086" height="1448" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 62%;display:block">
+<img src="assets/sudadera.jpg" alt="Sudadera personalizada con la inicial M y el nombre Martina bordados a mano" width="1086" height="1448" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block">
 </div>
 </section>
 
