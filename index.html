@@ -77,6 +77,26 @@ img{max-width:100%}
 
 
 
+
+/* ===== A medida ===== */
+.med{background:#EBDDCB;color:#5A1B25;padding:110px 56px 100px}
+.med-in{position:relative;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.med-eyebrow{font-size:12px;letter-spacing:.2em;color:#64343C;margin-bottom:28px}
+.med-h{font-family:'Gambarino','Cormorant Garamond',serif;font-size:84px;line-height:1;letter-spacing:-.02em;text-align:center;max-width:860px;margin:0}
+.med-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:760px;margin-top:56px;align-items:start}
+.med-p{margin:0;font-size:16px;line-height:1.65;color:#64343C}
+.med-l{margin:0;padding:0;list-style:none;font-size:16px;line-height:1.5;display:flex;flex-direction:column;gap:12px}
+.med-l li{padding-bottom:12px;border-bottom:1px solid #9D7960}
+.med-big{align-self:flex-start;margin:36px 0 0 210px;width:380px;height:auto;aspect-ratio:1 / 1.2;object-fit:cover;object-position:50% 100%;display:block;border-radius:6px}
+.med-small{position:absolute;right:0;top:-10px;width:150px;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 56%;border-radius:6px;display:block}
+@media (max-width:900px){
+  .med{padding:56px 16px 64px}
+  .med-h{font-size:44px;line-height:1.04}
+  .med-cols{grid-template-columns:1fr;gap:24px;margin-top:28px}
+  .med-small{position:static;order:5;align-self:flex-end;width:34%;margin:-64px 12px 0 0;border:4px solid #EBDDCB;border-radius:10px;z-index:2}
+  .med-big{order:4;width:100%;margin:32px 0 0 !important;aspect-ratio:4 / 5;border-radius:14px}
+}
+
 /* ===== Texto en movimiento ===== */
 .mq{overflow:hidden;background:#FFFAF5;padding:56px 0 64px;border-top:1px solid #D9C6B2}
 .mq-track{display:flex;width:max-content;color:#5A1B25;text-decoration:none;animation:mq 32s linear infinite;will-change:transform}
@@ -132,7 +152,6 @@ img{max-width:100%}
   [style*="padding:120px 56px"],[style*="padding:60px 56px 80px"]{padding-left:16px !important;padding-right:16px !important}
   [style*="padding:120px 56px 100px"]{padding:64px 16px 56px !important;gap:24px !important}
   [style*="padding:120px 56px 40px"]{padding:64px 16px 24px !important;gap:40px !important}
-  #custom > div:first-child{padding:56px 16px !important;gap:24px !important}
   #process,#about{padding:64px 16px !important}
   .objs{padding:40px 16px 56px !important}
   #top{margin:0 16px !important;height:min(70vh,520px) !important;border-radius:16px !important}
@@ -155,8 +174,6 @@ img{max-width:100%}
 
   /* botones a ancho completo, 48px de alto */
   .btns{flex-direction:column;align-items:stretch;width:100%}
-  .btns a,#custom a[href="#footer"]{justify-content:center;min-height:48px}
-  #custom a[href="#footer"]{align-self:stretch !important}
 
   /* Los objetos: acordeón táctil (en móvil no hay hover) */
   .objs > div{gap:0 !important}
@@ -183,10 +200,6 @@ img{max-width:100%}
   #process .shots{display:none !important}
 
   /* A medida */
-  #custom{padding:16px 0 0}
-  .medida-img img{object-position:50% 100% !important}
-  .medida-img{order:-1;min-height:0 !important;flex:0 0 auto !important;width:calc(100% - 32px) !important;margin:0 16px;aspect-ratio:4 / 5;border-radius:999px 999px 18px 18px;overflow:hidden}
-  #custom > div:first-child{padding:40px 16px 56px !important}
 
 
   /* Proceso */
@@ -232,16 +245,8 @@ img{max-width:100%}
 <img src="assets/hero-aro.jpg" alt="Aro de bordar con tela de lino, aguja e hilo, junto a un ramo de rosas" width="1449" height="2576" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block">
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(rgba(63,17,22,.66),rgba(63,17,22,.58))"></div>
 <div style="position:relative;display:flex;flex-direction:column;align-items:center;padding:0 24px">
-<h1 style="margin:0;line-height:0"><img src="assets/logo-sin-tagline-crema.svg" alt="soft studio: bordados a mano personalizados" style="width:880px;max-width:100%;height:auto;display:block"></h1>
-<p style="margin:36px 0 0;font-size:14px;letter-spacing:.28em;font-weight:500;color:#FFFAF5">OBJECTS MADE WITH FEELING</p>
+<h1 style="margin:0;line-height:0"><img src="assets/logo-con-tagline-crema.svg" alt="soft studio: objects made with feeling. Bordados a mano personalizados" width="626" height="184" style="width:820px;max-width:100%;height:auto;display:block"></h1>
 </div>
-</section>
-
-<!-- INTRO -->
-<section aria-labelledby="h-intro" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:120px 56px 80px;gap:36px">
-<div style="font-size:12px;letter-spacing:.2em;color:#64343C">01 · INTRO</div>
-<h2 id="h-intro" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:60px;line-height:1.1;max-width:960px">Soft es cómo queremos que se sientan las cosas. Hecho a mano es cómo las hacemos.</h2>
-<div style="font-size:18px;line-height:1.6;max-width:560px;color:#64343C">Recuerdos bordados a mano, puntada a puntada, para guardar los momentos que más importan.</div>
 </section>
 
 <!-- CTA ANIMADO -->
@@ -249,6 +254,13 @@ img{max-width:100%}
 <a class="mq-track" href="https://www.instagram.com/soft.estudio_/" target="_blank" rel="noopener" aria-label="Haz tu pedido en @soft.estudio_ en Instagram">
 <span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span>
 </a>
+</section>
+
+<!-- INTRO -->
+<section aria-labelledby="h-intro" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:120px 56px 80px;gap:36px">
+<div style="font-size:12px;letter-spacing:.2em;color:#64343C">01 · INTRO</div>
+<h2 id="h-intro" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:60px;line-height:1.1;max-width:960px">Soft es cómo queremos que se sientan las cosas. Hecho a mano es cómo las hacemos.</h2>
+<div style="font-size:18px;line-height:1.6;max-width:560px;color:#64343C">Recuerdos bordados a mano, puntada a puntada, para guardar los momentos que más importan.</div>
 </section>
 
 <!-- GALERÍA -->
@@ -336,19 +348,20 @@ img{max-width:100%}
 
 
 <!-- A MEDIDA -->
-<section aria-labelledby="h-medida" id="custom" style="display:flex;flex-wrap:wrap;background:#3F1116;color:#FFF1E9">
-<div style="flex:1 1 480px;min-width:0;padding:120px 56px;display:flex;flex-direction:column;gap:32px;justify-content:center;box-sizing:border-box">
-<div style="font-size:12px;letter-spacing:.2em;color:#EBDDCB">03 · A MEDIDA</div>
-<h2 id="h-medida" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:80px;line-height:1">Hecho para una sola historia.</h2>
-<div style="font-size:18px;line-height:1.6;max-width:480px;color:#EBDDCB">Cada pieza empieza con una conversación. Cuéntanos la ocasión, los colores y las palabras, y la bordaremos a mano, solo para ti.</div>
-<div style="display:flex;flex-direction:column;gap:14px;font-size:16px;max-width:480px">
-<div style="padding-bottom:14px;border-bottom:1px solid #64343C">Nombres, fechas, iniciales o una frase corta</div>
-<div style="padding-bottom:14px;border-bottom:1px solid #64343C">Tus colores, tus hilos, tu cinta o tu prenda</div>
-<div style="padding-bottom:14px;border-bottom:1px solid #64343C">Única, no se repite nunca</div>
+<section aria-labelledby="h-medida" id="custom" class="med">
+<div class="med-in">
+<img class="med-small" src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C y una corona de hojas" width="1000" height="1333" loading="lazy">
+<div class="med-eyebrow">03 · A MEDIDA</div>
+<h2 id="h-medida" class="med-h">Hecho para una sola historia.</h2>
+<div class="med-cols">
+<p class="med-p">Cada pieza empieza con una conversación. Cuéntanos la ocasión, los colores y las palabras, y la bordaremos a mano, solo para ti.</p>
+<ul class="med-l">
+<li>Nombres, fechas, iniciales o una frase corta</li>
+<li>Tus colores, tus hilos, tu cinta o tu prenda</li>
+<li>Única, no se repite nunca</li>
+</ul>
 </div>
-</div>
-<div class="medida-img" style="flex:1 1 480px;min-width:0;min-height:640px;position:relative">
-<img src="assets/sudadera.jpg" alt="Sudadera personalizada con la inicial M y el nombre Martina bordados a mano" width="1086" height="1448" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block">
+<img class="med-big" src="assets/sudadera.jpg" alt="Sudadera personalizada con la inicial M y el nombre Martina bordados a mano" width="1086" height="1448" loading="lazy">
 </div>
 </section>
 
