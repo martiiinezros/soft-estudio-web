@@ -73,6 +73,7 @@ img{max-width:100%}
 .det-t{font-size:16px;line-height:1.6;color:#64343C}
 .det-l{font-size:14px;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
 .it-photo{display:none}
+.step-ph{display:none}
 
 
 
@@ -169,6 +170,14 @@ img{max-width:100%}
   .it .det,.it1 .det{display:none !important;margin:0 !important;padding:4px 0 24px;max-width:none !important}
   .it.open .det{display:flex !important;flex-direction:column;gap:12px}
   .it-photo{display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 55%;border-radius:12px;margin-top:8px}
+  /* Móvil: foto de objetos más baja y proceso en carrusel */
+  .it-photo{height:auto !important;aspect-ratio:16 / 11 !important;object-position:50% 50% !important}
+  #process .steps{flex-wrap:nowrap !important;gap:12px !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px 8px}
+  #process .step{flex:0 0 78% !important;scroll-snap-align:start;border-top:0 !important;padding:0 !important;background:#FFF1E9;border-radius:14px;overflow:hidden;gap:10px !important;padding-bottom:20px !important}
+  #process .step > :not(.step-ph){margin:0 18px}
+  #process .step-ph{display:block !important;width:100%;height:auto !important;aspect-ratio:4 / 3;object-fit:cover;border-radius:0}
+  #process .shots{display:none !important}
+
   /* A medida */
   .medida-img{min-height:380px !important;flex-basis:100% !important}
 
@@ -229,6 +238,13 @@ img{max-width:100%}
 <a href="#objects" style="display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:#3F1116;color:#FFF1E9;font-size:15px">Descubre los objetos</a>
 <a href="#footer" style="display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid #3F1116;font-size:15px">Escríbenos</a>
 </div>
+</section>
+
+<!-- CTA ANIMADO -->
+<section aria-label="Haz tu pedido" class="mq">
+<a class="mq-track" href="https://www.instagram.com/soft.estudio_/" target="_blank" rel="noopener" aria-label="Haz tu pedido en @soft.estudio_ en Instagram">
+<span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span>
+</a>
 </section>
 
 <!-- GALERÍA -->
@@ -352,18 +368,21 @@ img{max-width:100%}
 <h2 id="h-proceso" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:80px;line-height:1">El proceso</h2>
 <div style="font-size:18px;line-height:1.6;max-width:420px;color:#64343C">Lento, cuidadoso y totalmente a mano. Así es como una idea se convierte en objeto.</div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:40px 32px">
-<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid #3F1116">
+<div class="steps" style="display:flex;flex-wrap:wrap;gap:40px 32px">
+<div class="step" style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid #3F1116">
+<img class="step-ph" src="assets/proceso-fecha.jpg" alt="Diseño trazado sobre lino: la fecha y una pequeña flor marcadas antes de bordar" width="1086" height="1448" loading="lazy">
 <div style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:56px;line-height:1">01</div>
 <h3 style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:32px;line-height:1.1">Te escuchamos</h3>
 <div style="font-size:16px;line-height:1.6;color:#64343C">Nos cuentas la ocasión, los colores y las palabras que importan.</div>
 </div>
-<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid #3F1116">
+<div class="step" style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid #3F1116">
+<img class="step-ph" src="assets/proceso-nombre.jpg" alt="Diseño y medidas trazados sobre lino con el nombre Teresa listo para bordar" width="1086" height="1448" loading="lazy">
 <div style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:56px;line-height:1">02</div>
 <h3 style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:32px;line-height:1.1">Lo diseñamos</h3>
 <div style="font-size:16px;line-height:1.6;color:#64343C">Acordamos contigo el diseño, siempre totalmente personalizable, y te enseñamos el resultado antes del envío.</div>
 </div>
-<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid #3F1116">
+<div class="step" style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid #3F1116">
+<img class="step-ph" src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado a mano con la letra C y una corona de hojas" width="1086" height="1448" loading="lazy">
 <div style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:56px;line-height:1">03</div>
 <h3 style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:32px;line-height:1.1">Lo bordamos</h3>
 <div style="font-size:16px;line-height:1.6;color:#64343C">Cada letra y cada flor se borda a mano, con calma y mucho cuidado.</div>
@@ -423,13 +442,6 @@ img{max-width:100%}
 </details>
 <p style="margin:40px 0 0;font-size:16px;line-height:1.6;color:#64343C">¿No encuentras lo que buscas? Escríbenos a <a href="mailto:contacto.soft.estudio@gmail.com" style="text-decoration:underline;text-underline-offset:4px">contacto.soft.estudio@gmail.com</a> o por <a href="https://www.instagram.com/soft.estudio_/" target="_blank" rel="noopener me" style="text-decoration:underline;text-underline-offset:4px">Instagram</a>.</p>
 </div>
-</section>
-
-<!-- CTA ANIMADO -->
-<section aria-label="Haz tu pedido" class="mq">
-<a class="mq-track" href="https://www.instagram.com/soft.estudio_/" target="_blank" rel="noopener" aria-label="Haz tu pedido en @soft.estudio_ en Instagram">
-<span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span><span class="mq-it" aria-hidden="true">Haz tu pedido en @soft.estudio_<span class="mq-sl">/</span></span>
-</a>
 </section>
 
 </main>
