@@ -35,7 +35,7 @@
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 h1,h2,h3{margin:0;font-weight:400}
 :focus-visible{outline:2px solid #3F1116;outline-offset:3px}
-body{margin:0;background:#FFFAF5;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#3F1116}
+body{margin:0;background:#FFFAF5;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#5A1B25}
 a{color:inherit;text-decoration:none}
 a:hover{opacity:.7}
 .objs .ph{opacity:0;transition:opacity .3s}
@@ -69,7 +69,7 @@ img{max-width:100%}
 .it .det{display:none;min-height:140px}
 .it.open .det{display:flex;flex-direction:column;gap:14px;max-width:460px;margin:8px 0 20px}
 .it-t{color:#9D7960}
-.it.open .it-t{color:#3F1116}
+.it.open .it-t{color:#5A1B25}
 .det-t{font-size:16px;line-height:1.6;color:#64343C}
 .det-l{font-size:14px;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
 .it-photo{display:none}
@@ -79,7 +79,7 @@ img{max-width:100%}
 
 /* ===== Texto en movimiento ===== */
 .mq{overflow:hidden;background:#FFFAF5;padding:56px 0 64px;border-top:1px solid #D9C6B2}
-.mq-track{display:flex;width:max-content;color:#3F1116;text-decoration:none;animation:mq 32s linear infinite;will-change:transform}
+.mq-track{display:flex;width:max-content;color:#5A1B25;text-decoration:none;animation:mq 32s linear infinite;will-change:transform}
 .mq:hover .mq-track{animation-play-state:paused}
 .mq-it{display:flex;align-items:center;white-space:nowrap;font-family:'Gambarino','Cormorant Garamond',serif;font-size:96px;line-height:1.1;letter-spacing:-.03em}
 .mq-sl{display:inline-block;margin:0 .45em;font-weight:300;opacity:.55}
@@ -108,7 +108,7 @@ img{max-width:100%}
 
 /* ===== Menú hamburguesa (oculto en escritorio) ===== */
 .burger,.nav-cta{display:none}
-.burger{width:48px;height:48px;margin:-8px -12px -8px 0;padding:0;border:0;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#3F1116}
+.burger{width:48px;height:48px;margin:-8px -12px -8px 0;padding:0;border:0;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#5A1B25}
 .burger span{display:block;width:24px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s}
 .hdr.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hdr.open .burger span:nth-child(2){opacity:0}
@@ -125,7 +125,7 @@ img{max-width:100%}
   .hdr-cta{display:none !important}
   .nav{display:none !important;position:fixed;left:0;right:0;top:64px;bottom:0;z-index:49;background:#FFFAF5;flex-direction:column !important;flex-wrap:nowrap !important;gap:0 !important;padding:16px 16px 32px;overflow-y:auto;font-size:28px !important;border-top:1px solid #EBDDCB}
   .hdr.open .nav{display:flex !important}
-  .nav a{display:flex;align-items:center;min-height:64px;font-family:'Gambarino','Cormorant Garamond',serif;color:#3F1116;border-bottom:1px solid #EBDDCB}
+  .nav a{display:flex;align-items:center;min-height:64px;font-family:'Gambarino','Cormorant Garamond',serif;color:#5A1B25;border-bottom:1px solid #EBDDCB}
   .nav .nav-cta{display:flex;margin-top:24px;justify-content:center;min-height:52px;border:1px solid #3F1116;border-radius:999px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;background:#3F1116;color:#FFF1E9}
 
   /* márgenes laterales de 16px */
@@ -165,7 +165,7 @@ img{max-width:100%}
   .it{border-bottom:1px solid #D9C6B2}
   .it-t{position:relative;align-items:center !important;min-height:64px;padding-right:36px;color:#9D7960}
   .it-t::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;margin-top:-9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s}
-  .it.open .it-t{color:#3F1116 !important}
+  .it.open .it-t{color:#5A1B25 !important}
   .it.open .it-t::after{transform:rotate(-135deg);margin-top:-3px}
   .it .det,.it1 .det{display:none !important;margin:0 !important;padding:4px 0 24px;max-width:none !important}
   .it.open .det{display:flex !important;flex-direction:column;gap:12px}
@@ -179,7 +179,10 @@ img{max-width:100%}
   #process .shots{display:none !important}
 
   /* A medida */
-  .medida-img{min-height:380px !important;flex-basis:100% !important}
+  #custom{padding:16px 0 0}
+  .medida-img{order:-1;min-height:0 !important;flex:0 0 auto !important;width:calc(100% - 32px) !important;margin:0 16px;aspect-ratio:4 / 5;border-radius:999px 999px 18px 18px;overflow:hidden}
+  #custom > div:first-child{padding:40px 16px 56px !important}
+
 
   /* Proceso */
   #process > div:nth-of-type(2){margin-bottom:32px !important}
@@ -201,7 +204,7 @@ img{max-width:100%}
 </style>
 </head>
 <body>
-<div style="max-width:1440px;margin:0 auto;background:#FFFAF5;color:#3F1116;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+<div style="max-width:1440px;margin:0 auto;background:#FFFAF5;color:#5A1B25;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
 
 <!-- NAV -->
 <header class="hdr" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:28px 56px">
@@ -230,14 +233,10 @@ img{max-width:100%}
 </section>
 
 <!-- INTRO -->
-<section aria-labelledby="h-intro" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:120px 56px 100px;gap:36px">
+<section aria-labelledby="h-intro" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:120px 56px 80px;gap:36px">
 <div style="font-size:12px;letter-spacing:.2em;color:#64343C">01 · INTRO</div>
 <h2 id="h-intro" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:60px;line-height:1.1;max-width:960px">Soft es cómo queremos que se sientan las cosas. Hecho a mano es cómo las hacemos.</h2>
 <div style="font-size:18px;line-height:1.6;max-width:560px;color:#64343C">Recuerdos bordados a mano, puntada a puntada, para guardar los momentos que más importan.</div>
-<div class="btns" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-<a href="#objects" style="display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:#3F1116;color:#FFF1E9;font-size:15px">Descubre los objetos</a>
-<a href="#footer" style="display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid #3F1116;font-size:15px">Escríbenos</a>
-</div>
 </section>
 
 <!-- CTA ANIMADO -->
@@ -347,14 +346,6 @@ img{max-width:100%}
 <div style="padding-bottom:14px;border-bottom:1px solid #64343C">Tus colores, tus hilos, tu cinta o tu prenda</div>
 <div style="padding-bottom:14px;border-bottom:1px solid #64343C">Única, no se repite nunca</div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<span style="padding:10px 20px;border:1px solid #9D7960;border-radius:999px;font-size:14px">Boda</span>
-<span style="padding:10px 20px;border:1px solid #9D7960;border-radius:999px;font-size:14px">Bautizo</span>
-<span style="padding:10px 20px;border:1px solid #9D7960;border-radius:999px;font-size:14px">Un regalo</span>
-<span style="padding:10px 20px;border:1px solid #9D7960;border-radius:999px;font-size:14px">Navidad</span>
-<span style="padding:10px 20px;border:1px solid #9D7960;border-radius:999px;font-size:14px">Otra ocasión</span>
-</div>
-<a href="#footer" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:#FFF1E9;color:#3F1116;font-size:15px">Cuéntanos qué imaginas</a>
 </div>
 <div class="medida-img" style="flex:1 1 480px;min-width:0;min-height:640px;position:relative">
 <img src="assets/sudadera.jpg" alt="Sudadera personalizada con la inicial M y el nombre Martina bordados a mano" width="1086" height="1448" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 62%;display:block">
