@@ -81,21 +81,21 @@ img{max-width:100%}
 
 /* ===== Hero ===== */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.hero{position:relative;margin:0 56px;height:780px;border-radius:24px;overflow:hidden;background:#FFF1E9;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.hero-w{position:absolute;top:50%;width:1000px;height:auto;transform:translateY(-62%);opacity:1;pointer-events:none;user-select:none}
-.hero-wl{left:-330px}
-.hero-wr{right:-330px}
+.hero{position:relative;margin:0 56px;height:780px;overflow:hidden;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-w{position:absolute;top:50%;height:clamp(120px,12.4vw,180px);width:auto;transform:translateY(-58%);pointer-events:none;user-select:none;z-index:3}
+.hero-soft{left:0}
+.hero-studio{right:0}
 .hero-frame{position:relative;width:420px;aspect-ratio:3 / 4;z-index:2;background:#EBDDCB;overflow:hidden;border-radius:4px}
 .hero-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
 .hero-ph.on{opacity:1}
 .hero-cap{position:relative;z-index:2;margin:28px 0 0;font-size:13px;letter-spacing:.28em;font-weight:500;color:#5A1B25}
 @media (max-width:900px){
-  .hero{margin:0 16px;height:560px;border-radius:16px}
-  .hero-w{width:760px}
-  .hero-wl{left:-330px}
-  .hero-wr{right:-330px}
-  .hero-frame{width:62%;max-width:300px}
-  .hero-cap{font-size:11px;margin-top:20px}
+  .hero{margin:0 16px;height:600px}
+  .hero-w{height:96px;transform:none}
+  .hero-soft{top:62px;left:0}
+  .hero-studio{top:auto;bottom:84px;right:0;height:96px}
+  .hero-frame{width:68%;max-width:320px}
+  .hero-cap{position:absolute;right:0;top:20px;margin:0;font-size:10px;line-height:1.7;letter-spacing:.2em;text-align:right;width:120px}
 }
 @media (prefers-reduced-motion:reduce){.hero-ph{transition:none}}
 
@@ -141,10 +141,13 @@ img{max-width:100%}
   .hdr img{height:28px !important}
   .burger{display:flex}
   .hdr-cta{display:none !important}
-  .nav{display:none !important;position:fixed;left:0;right:0;top:64px;bottom:0;z-index:49;background:#FFFAF5;flex-direction:column !important;flex-wrap:nowrap !important;gap:0 !important;padding:16px 16px 32px;overflow-y:auto;font-size:28px !important;border-top:1px solid #EBDDCB}
+  .nav{display:none !important;position:fixed;left:0;right:0;top:0;bottom:0;z-index:49;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='.12'/%3E%3C/svg%3E"),radial-gradient(110% 70% at 85% 0%,#A33A4B 0%,rgba(163,58,75,0) 62%),radial-gradient(95% 65% at 0% 100%,#1F0709 0%,rgba(31,7,9,0) 68%),radial-gradient(75% 55% at 20% 45%,#7A2E3B 0%,rgba(122,46,59,0) 72%),#3F1116;flex-direction:column !important;flex-wrap:nowrap !important;gap:0 !important;padding:96px 16px 32px;overflow-y:auto;font-size:28px !important}
+  .hdr.open{background:transparent}
+  .hdr > a,.hdr .burger{position:relative;z-index:51}
+  .hdr.open .burger{color:#FFFAF5}
   .hdr.open .nav{display:flex !important}
-  .nav a{display:flex;align-items:center;min-height:64px;font-family:'Gambarino','Cormorant Garamond',serif;color:#5A1B25;border-bottom:1px solid #EBDDCB}
-  .nav .nav-cta{display:flex;margin-top:24px;justify-content:center;min-height:52px;border:1px solid #3F1116;border-radius:999px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;background:#3F1116;color:#FFF1E9}
+  .nav a{display:flex;align-items:center;min-height:68px;font-family:'Gambarino','Cormorant Garamond',serif;color:#FFFAF5;border-bottom:1px solid rgba(255,250,245,.2)}
+  .nav .nav-cta{display:flex;margin-top:24px;justify-content:center;min-height:52px;border:1px solid #FFFAF5;border-radius:999px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;background:#FFFAF5;color:#3F1116}
 
   /* márgenes laterales de 16px */
   [style*="padding:120px 56px"],[style*="padding:60px 56px 80px"]{padding-left:16px !important;padding-right:16px !important}
@@ -225,7 +228,6 @@ img{max-width:100%}
 <nav id="menu" class="nav" aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:12px 36px;font-size:15px;color:#64343C">
 <a href="#objects">Los objetos</a>
 <a href="#process">El proceso</a>
-<a href="#about">Sobre soft</a>
 <a href="#faq">Preguntas</a>
 <a href="#footer" class="nav-cta">Contacto</a>
 </nav>
@@ -236,10 +238,10 @@ img{max-width:100%}
 <!-- HERO -->
 <section aria-label="soft studio" id="top" class="hero">
 <h1 class="sr-only">soft studio: bordados a mano personalizados en Murcia. Objects made with feeling.</h1>
-<img class="hero-w hero-wl" src="assets/logo-sin-tagline-cranberry.svg" alt="" aria-hidden="true" width="626" height="184">
-<img class="hero-w hero-wr" src="assets/logo-sin-tagline-cranberry.svg" alt="" aria-hidden="true" width="626" height="184">
+<img class="hero-w hero-soft" src="assets/logo-soft-cranberry.svg" alt="" aria-hidden="true" width="217" height="153">
+<img class="hero-w hero-studio" src="assets/logo-studio-cranberry.svg" alt="" aria-hidden="true" width="375" height="153">
 <div class="hero-frame"><img class="hero-ph on" src="assets/bautizo-vela.jpg" alt="Vela de bautizo con lazo de lino bordado a mano" width="1086" height="1448" fetchpriority="high"><img class="hero-ph" src="assets/sudadera.jpg" alt="Sudadera con la inicial M bordada a mano" width="1086" height="1448" loading="lazy"><img class="hero-ph" src="assets/bautizo-fecha.jpg" alt="Cinta de lino bordada con una fecha en hilo rosa" width="1086" height="1448" loading="lazy"><img class="hero-ph" src="assets/adorno-navidad.jpg" alt="Adorno de Navidad bordado con la letra C" width="1086" height="1448" loading="lazy"><img class="hero-ph" src="assets/bautizo-cintas.jpg" alt="Cintas de lino bordadas con nombre y fecha" width="1086" height="1448" loading="lazy"><img class="hero-ph" src="assets/bordado-jirafa.jpg" alt="Bordado de una jirafa en aro de madera" width="1086" height="1448" loading="lazy"><img class="hero-ph" src="assets/abanico.jpg" alt="Abanico de lino con conchas bordadas" width="1086" height="1448" loading="lazy"><img class="hero-ph" src="assets/cinta-bautizo.jpg" alt="Cinta de bautizo bordada con el nombre Lucía" width="1086" height="1448" loading="lazy"><img class="hero-ph" src="assets/navidad-arbol.jpg" alt="Adorno de Navidad bordado en un árbol de Navidad" width="1086" height="1448" loading="lazy"><img class="hero-ph" src="assets/proceso-fecha.jpg" alt="Fecha trazada sobre lino antes de bordar" width="1086" height="1448" loading="lazy"></div>
-<p class="hero-cap">OBJECTS MADE WITH FEELING</p>
+<p class="hero-cap">OBJECTS MADE<br>WITH FEELING</p>
 </section>
 
 <!-- INTRO -->
@@ -374,32 +376,10 @@ img{max-width:100%}
 <div style="margin-top:32px;font-size:15px;color:#64343C">Cuenta con 2 o 3 semanas desde que apruebes el diseño, según la pieza y la personalización. ¿Tienes fecha de evento? Avísanos con más de un mes de antelación y lo organizamos.</div>
 </section>
 
-<!-- SOBRE SOFT -->
-<section aria-labelledby="h-sobre" id="about" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:36px;padding:120px 56px;background:#FFF1E9">
-<div style="font-size:12px;letter-spacing:.2em;color:#64343C">05 · SOBRE SOFT</div>
-<h2 id="h-sobre" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:64px;line-height:1.1;max-width:900px">Lo suave y lo hecho a mano nos devuelven la calma.</h2>
-<div style="font-size:18px;line-height:1.7;max-width:580px;color:#64343C">soft studio nace para crear objetos que se sienten tan bien como se ven. Cada pieza se borda a mano, sin prisa, porque creemos que el trabajo lento transmite otro tipo de cariño.</div>
-<div style="display:flex;flex-wrap:wrap;gap:32px;width:100%;max-width:1100px;margin-top:40px;text-align:left">
-<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid #3F1116">
-<h3 style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:32px;line-height:1.1">Suave al tacto</h3>
-<div style="font-size:16px;line-height:1.6;color:#64343C">Hilos y cintas elegidos para que se sientan tan bien como se ven.</div>
-</div>
-<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid #3F1116">
-<h3 style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:32px;line-height:1.1">Siempre a mano</h3>
-<div style="font-size:16px;line-height:1.6;color:#64343C">Cada puntada se da una a una, sin máquinas ni prisas.</div>
-</div>
-<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid #3F1116">
-<h3 style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:32px;line-height:1.1">Hecho con cariño</h3>
-<div style="font-size:16px;line-height:1.6;color:#64343C">Cada pieza cuenta una historia distinta: la tuya.</div>
-</div>
-</div>
-</section>
-
-
 <!-- PREGUNTAS FRECUENTES -->
 <section aria-labelledby="h-faq" id="faq" style="padding:120px 56px;background:#FFFAF5">
 <div style="max-width:880px;margin:0 auto">
-<div style="font-size:12px;letter-spacing:.2em;color:#64343C;margin-bottom:24px">06 · PREGUNTAS FRECUENTES</div>
+<div style="font-size:12px;letter-spacing:.2em;color:#64343C;margin-bottom:24px">05 · PREGUNTAS FRECUENTES</div>
 <h2 id="h-faq" style="font-family:'Gambarino','Cormorant Garamond',serif;font-size:64px;line-height:1.05;margin-bottom:48px">Preguntas frecuentes</h2>
 <div class="faq">
 <details class="faq-item"><summary><h3>¿Cuánto tarda un pedido?</h3><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-a">Por lo general, entre 2 y 3 semanas desde que se aprueba el diseño. El plazo depende de la pieza elegida y del tipo de personalización.</div></details>
@@ -447,7 +427,7 @@ img{max-width:100%}
 (function(){
   var h=document.querySelector('.hdr'),b=document.querySelector('.burger'),n=document.getElementById('menu');
   if(!h||!b||!n)return;
-  function set(o){h.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');}
+  var lg=h.querySelector('a img');function set(o){if(lg)lg.src=o?'assets/logo-sin-tagline-crema.svg':'assets/logo-sin-tagline-cranberry.svg';h.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');}
   b.addEventListener('click',function(){set(!h.classList.contains('open'));});
   n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus();}});
